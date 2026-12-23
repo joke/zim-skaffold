@@ -1,7 +1,6 @@
-((${+commands[skaffold]} || ${+commands[asdf]} && ${+functions[_direnv_hook]})) && () {
+((${+commands[skaffold]})) && () {
 
-  local command=${commands[skaffold]:-"$(${commands[asdf]} which skaffold 2>/dev/null)"}
-  [[ -z $command ]] && return 1
+  local command=${commands[skaffold]}
 
   local compfile=$1/functions/_skaffold
   if [[ ! -e $compfile || $compfile -ot $command ]]; then
